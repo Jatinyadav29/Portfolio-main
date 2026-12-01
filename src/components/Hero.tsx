@@ -84,9 +84,16 @@ export default function Hero() {
       <div className="relative flex flex-wrap items-end justify-between gap-x-3 gap-y-3">
         <div className="relative flex items-end gap-3">
           <div className="relative -mt-12 ml-4 md:-mt-20 md:ml-10">
-            <div className="grid size-24 place-items-center overflow-hidden rounded-full bg-fill ring-4 ring-bg md:size-[140px]">
+            <div className="relative grid size-24 place-items-center overflow-hidden rounded-full bg-fill ring-4 ring-bg md:size-[140px]">
               {photoOk ? (
-                <img src="/profile.png" alt={PROFILE.name} className="size-full object-cover" onError={() => setPhotoOk(false)} />
+                <img
+                  src="/profile.png"
+                  alt={PROFILE.name}
+                  className="absolute inset-0 size-full scale-[1.4] object-cover"
+                  // crop so the face sits at the circle centre, then zoom around the face itself
+                  style={{ objectPosition: "50% 41%", transformOrigin: "51.5% 47%" }}
+                  onError={() => setPhotoOk(false)}
+                />
               ) : (
                 <span className="font-serif text-4xl italic text-muted md:text-6xl">{PROFILE.initials}</span>
               )}
