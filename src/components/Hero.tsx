@@ -1,24 +1,14 @@
-import { BadgeCheck, Command, FileText, Mail, Sparkles, Volume2 } from "lucide-react";
+import { BadgeCheck, FileText, Mail, Moon, Sun } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { useOutletContext } from "react-router";
 import { PROFILE, gmailCompose } from "../data";
-import type { LayoutCtx } from "../RootLayout";
+import { useTheme } from "../theme";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 import Reveal from "./Reveal";
 import RoleRotator from "./RoleRotator";
 
 const roundBtn =
   "grid size-9 place-items-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-fg/25 hover:text-fg";
-
-function speakName() {
-  try {
-    const u = new SpeechSynthesisUtterance(PROFILE.name);
-    u.lang = "en-IN";
-    window.speechSynthesis.speak(u);
-  } catch {
-    /* speech unavailable */
-  }
-}
 
 /** Hand-drawn curved arrow for the "Hire me" note. */
 function ScribbleArrow({ className }: { className?: string }) {
@@ -30,8 +20,26 @@ function ScribbleArrow({ className }: { className?: string }) {
   );
 }
 
+/** Terminal prompt with a blinking caret, an orbiting progress arc and a twinkling spark. */
+function BuildingMark() {
+  return (
+    <span className="relative grid size-11 shrink-0 place-items-center" aria-hidden="true">
+      <span className="building-orbit absolute -inset-[3px] rounded-full" />
+      <span className="grid size-11 place-items-center rounded-full bg-fg text-bg">
+        <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 8.5 9.5 12 6 15.5" />
+          <path className="building-caret" d="M12.5 16h5" />
+        </svg>
+      </span>
+      <svg viewBox="0 0 24 24" className="building-spark absolute -top-1 -right-1 size-3.5 text-select" fill="currentColor">
+        <path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z" />
+      </svg>
+    </span>
+  );
+}
+
 export default function Hero() {
-  const { openPalette } = useOutletContext<LayoutCtx>();
+  const { theme, toggleTheme } = useTheme();
   const [bannerOk, setBannerOk] = useState(true);
   const [photoOk, setPhotoOk] = useState(true);
   const video = useRef<HTMLVideoElement>(null);
@@ -48,7 +56,6 @@ export default function Hero() {
     { label: "GitHub", href: PROFILE.github, icon: <GitHubIcon size={24} /> },
     { label: "LinkedIn", href: PROFILE.linkedin, icon: <LinkedInIcon size={24} /> },
     { label: "Email", href: gmailCompose(PROFILE.email), icon: <Mail className="size-6" strokeWidth={1.6} /> },
-    { label: "Resume", href: PROFILE.resume, icon: <FileText className="size-6" strokeWidth={1.6} />, download: "Jatin-Yadav-Resume.pdf" },
   ];
 
   return (
@@ -93,11 +100,27 @@ export default function Hero() {
           </div>
 
           <div className="mb-1 flex gap-2 md:mb-2">
-            <button type="button" onClick={openPalette} className={roundBtn} aria-label="Open command menu (⌘K)" title="Command menu  ⌘K">
-              <Command className="size-4" strokeWidth={1.75} />
-            </button>
-            <button type="button" onClick={speakName} className={roundBtn} aria-label="Hear how my name is pronounced" title="Pronounce name">
-              <Volume2 className="size-4" strokeWidth={1.75} />
+            <a href={PROFILE.resume} target="_blank" rel="noreferrer" className={roundBtn} aria-label="Open resume (PDF) in a new tab" title="Resume">
+              <FileText className="size-4" strokeWidth={1.75} />
+            </a>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className={`${roundBtn} overflow-hidden`}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? "Light mode" : "Dark mode"}
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={theme}
+                  initial={{ rotate: -90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={{ rotate: 90, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  {theme === "dark" ? <Sun className="size-4" strokeWidth={1.75} /> : <Moon className="size-4" strokeWidth={1.75} />}
+                </motion.span>
+              </AnimatePresence>
             </button>
           </div>
         </div>
@@ -128,13 +151,12 @@ export default function Hero() {
         <p className="mt-2 text-[15px] text-fg/90 md:text-base">{PROFILE.tagline}</p>
 
         <ul className="mt-4 flex items-center gap-4">
-          {socials.map(({ label, href, icon, download }) => (
+          {socials.map(({ label, href, icon }) => (
             <li key={label}>
               <a
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                download={download}
                 aria-label={label}
                 title={label}
                 className="block text-fg/75 transition-colors duration-200 hover:text-fg"
@@ -146,9 +168,7 @@ export default function Hero() {
         </ul>
 
         <div className="mt-4 inline-flex items-center gap-3">
-          <span className="grid size-11 place-items-center rounded-full bg-fg text-bg">
-            <Sparkles className="size-5" strokeWidth={1.75} aria-hidden="true" />
-          </span>
+          <BuildingMark />
           <span className="flex flex-col leading-tight">
             <span className="text-[11px] text-subtle">{PROFILE.building.label}</span>
             <span className="text-sm font-medium text-fg">{PROFILE.building.title}</span>

@@ -84,7 +84,7 @@ export default function Footer() {
               © {new Date().getFullYear()} {PROFILE.name}. {FOOTER.rights}
             </span>
             <span>
-              {FOOTER.signoff} <span className="hidden md:inline">· Press ⌘K to navigate</span>
+              {FOOTER.signoff}
             </span>
           </div>
         </div>
