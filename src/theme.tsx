@@ -8,6 +8,14 @@ type Ctx = {
 
 const ThemeCtx = createContext<Ctx | null>(null);
 
+function read(key: string) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
 function write(key: string, value: string) {
   try {
     localStorage.setItem(key, value);
@@ -23,11 +31,26 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.classList.toggle("light", theme === "light");
-    write("theme", theme);
   }, [theme]);
 
+  // No saved choice yet: follow the system setting live.
+  useEffect(() => {
+    if (read("theme")) return;
+    const mq = matchMedia("(prefers-color-scheme: light)");
+    const onChange = () => {
+      if (!read("theme")) setTheme(mq.matches ? "light" : "dark");
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   const toggleTheme = useCallback(() => {
-    const apply = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
+    const apply = () =>
+      setTheme((t) => {
+        const next = t === "dark" ? "light" : "dark";
+        write("theme", next); // an explicit choice is remembered
+        return next;
+      });
     const doc = document as Document & { startViewTransition?: (cb: () => void) => void };
     if (doc.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       doc.startViewTransition(apply);

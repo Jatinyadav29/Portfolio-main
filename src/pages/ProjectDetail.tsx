@@ -1,8 +1,14 @@
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, FolderOpen, Images, Layers, ScrollText } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link, Navigate, useParams } from "react-router";
-import { ArrowUpRight, GitHubIcon } from "../components/icons";
+import { GitHubIcon } from "../components/icons";
+import { Thumb } from "../components/Projects";
+import Reveal from "../components/Reveal";
+import SectionHeading from "../components/SectionHeading";
+import StatusBadge from "../components/StatusBadge";
+import { findTech } from "../components/TechIcons";
+import TechLogo from "../components/TechLogo";
 import { PROJECTS, getProject } from "../data";
-import { Frame, Reveal, SectionTitle, StackPill } from "../shared";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -14,35 +20,34 @@ export default function ProjectDetail() {
   const next = PROJECTS[(index + 1) % PROJECTS.length];
 
   return (
-    <main className="px-5 pt-12 md:px-0 md:pt-20">
+    <main className="pt-20 md:pt-16">
       {/* header */}
-      <Reveal className="text-center md:text-left">
-        <Link to="/#projects" className="font-mono text-[11px] text-muted hover:text-fg">
-          ← Back to projects
+      <Reveal>
+        <Link to="/#projects" className="group inline-flex items-center gap-1.5 text-[13px] text-subtle transition-colors hover:text-fg">
+          <ArrowLeft className="size-4 transition group-hover:-translate-x-0.5" strokeWidth={1.75} />
+          Back to projects
         </Link>
 
-        <div className="mt-8 flex flex-col items-center gap-3 md:flex-row md:items-start md:justify-between">
+        <div className="mt-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.15em] text-muted">{project.tag}</span>
-            <h1 className="mt-2 font-serif text-5xl leading-none md:text-6xl">{project.name}</h1>
+            <p className="text-xs text-subtle">{project.tag}</p>
+            <h1 className="mt-2 font-serif text-5xl italic leading-none tracking-tight md:text-6xl">{project.name}</h1>
           </div>
-          {project.status && (
-            <span className="-order-1 flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10.5px] text-emerald-500 md:order-none md:mt-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              {project.status}
-            </span>
-          )}
+          <StatusBadge status={project.status} />
         </div>
 
-        <div className="mt-6 flex flex-wrap justify-center gap-2 md:justify-start">
+        <p className="mt-5 max-w-2xl text-[15px] leading-7 text-fg/85 md:text-base">{project.brief}</p>
+
+        <div className="mt-6 flex flex-wrap gap-2">
           {project.live && (
             <a
               href={project.live}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-fg px-3.5 py-1.5 text-[13px] font-medium text-bg transition-transform hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-1.5 rounded-full bg-fg px-4 py-2 text-[13px] font-medium text-bg transition-opacity hover:opacity-90"
             >
-              Live site <ArrowUpRight />
+              Live site
+              <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} />
             </a>
           )}
           {project.repos.map((r) => (
@@ -51,20 +56,20 @@ export default function ProjectDetail() {
               href={r.href}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-card px-3.5 py-1.5 text-[13px] text-fg/85 transition-all hover:-translate-y-0.5 hover:border-fg/25 hover:text-fg"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-chip px-4 py-2 text-[13px] text-fg/85 transition-colors hover:bg-card-hover hover:text-fg"
             >
-              <GitHubIcon size={14} /> {r.label}
+              <GitHubIcon size={15} /> {r.label}
             </a>
           ))}
         </div>
       </Reveal>
 
       {/* demo video */}
-      {project.media.video && (
-        <Reveal delay={40} className="mt-10">
-          <Frame>
+      <Reveal delay={0.05} className="mt-10">
+        {project.media.video ? (
+          <div className="overflow-hidden rounded-xl border border-line bg-chip">
             <video
-              className="block aspect-video w-full bg-fg/5 object-cover"
+              className="block aspect-video w-full object-cover"
               src={project.media.video}
               poster={project.media.cover}
               autoPlay
@@ -75,94 +80,95 @@ export default function ProjectDetail() {
               preload="metadata"
               aria-label={`${project.name} demo`}
             />
-          </Frame>
-        </Reveal>
-      )}
+          </div>
+        ) : (
+          <Thumb project={project} className="aspect-video" />
+        )}
+      </Reveal>
 
-      {/* overview */}
-      <Section title="Overview" delay={60}>
-        <div className="rounded-xl border border-line bg-card p-5 md:p-6">
-          <p className="text-[15px] leading-relaxed text-fg/85">{project.summary}</p>
-        </div>
-      </Section>
+      <Block icon={ScrollText} title="Overview">
+        <p className="text-[15px] leading-7 text-muted">{project.summary}</p>
+      </Block>
 
-      {/* highlights */}
-      <Section title="Highlights" delay={100}>
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {project.points.map((pt, i) => (
-            <li
-              key={pt}
-              className={`flex gap-3 rounded-xl border border-line bg-card p-4 transition-colors hover:border-fg/20 ${
-                project.points.length % 2 === 1 && i === project.points.length - 1 ? "sm:col-span-2" : ""
-              }`}
-            >
-              <span className="mt-0.5 font-mono text-[11px] text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-              <span className="text-[14px] leading-relaxed text-fg/80">{pt}</span>
+      <Block icon={Check} title="What I built">
+        <ul className="space-y-3">
+          {project.points.map((pt) => (
+            <li key={pt} className="flex gap-3 text-[15px] leading-7 text-muted">
+              <span className="mt-[11px] size-1.5 shrink-0 rounded-full bg-select" aria-hidden="true" />
+              {pt}
             </li>
           ))}
         </ul>
-      </Section>
+      </Block>
 
-      {/* screenshots */}
+      <Block icon={Layers} title="Stack">
+        <ul className="flex flex-wrap gap-2.5">
+          {project.stack.map((s) => {
+            const tech = findTech(s);
+            return (
+              <li key={s} className="flex h-10 items-center gap-2 rounded-full border border-line bg-chip px-4 text-sm font-medium text-muted">
+                <TechLogo tech={tech} className="size-5 text-fg" />
+                {s}
+              </li>
+            );
+          })}
+        </ul>
+      </Block>
+
       {project.media.images.length > 0 && (
-        <Section title="Screenshots" delay={120}>
+        <Block icon={Images} title="Screenshots">
           <div className="grid gap-4 sm:grid-cols-2">
             {project.media.images.map((src, i) => (
-              <Frame
+              <div
                 key={src}
-                className={project.media.images.length % 2 === 1 && i === 0 ? "sm:col-span-2" : ""}
+                className={`overflow-hidden rounded-xl border border-line bg-chip ${project.media.images.length % 2 === 1 && i === 0 ? "sm:col-span-2" : ""}`}
               >
-                <img
-                  src={src}
-                  alt={`${project.name} screenshot ${i + 1}`}
-                  loading="lazy"
-                  className="block aspect-[16/10] w-full bg-fg/5 object-cover"
-                />
-              </Frame>
+                <img src={src} alt={`${project.name} screenshot ${i + 1}`} loading="lazy" className="block aspect-[16/10] w-full object-cover" />
+              </div>
             ))}
           </div>
-        </Section>
+        </Block>
       )}
-
-      {/* stack */}
-      <Section title="Tech stack" delay={140}>
-        <div className="flex flex-wrap justify-center gap-2 rounded-xl border border-line bg-card p-5 md:justify-start">
-          {project.stack.map((s) => (
-            <StackPill key={s}>{s}</StackPill>
-          ))}
-        </div>
-      </Section>
 
       {/* prev / next */}
       {PROJECTS.length > 1 && (
-        <Reveal delay={180} className="mt-14 grid grid-cols-2 gap-3">
-          <PagerLink to={prev.slug} label="← Previous" name={prev.name} />
-          <PagerLink to={next.slug} label="Next →" name={next.name} alignEnd />
+        <Reveal className="mt-16 mb-20">
+          <SectionHeading icon={FolderOpen} as="h2">
+            More projects
+          </SectionHeading>
+          <div className="grid grid-cols-2 gap-3">
+            <Pager to={prev.slug} name={prev.name} tag={prev.tag} dir="prev" />
+            <Pager to={next.slug} name={next.name} tag={next.tag} dir="next" />
+          </div>
         </Reveal>
       )}
     </main>
   );
 }
 
-function Section({ title, delay, children }: { title: string; delay: number; children: ReactNode }) {
+function Block({ icon, title, children }: { icon: typeof Check; title: string; children: ReactNode }) {
   return (
-    <Reveal delay={delay} className="mt-12">
-      <SectionTitle>{title}</SectionTitle>
+    <Reveal as="section" className="mt-14">
+      <SectionHeading icon={icon}>{title}</SectionHeading>
       {children}
     </Reveal>
   );
 }
 
-function PagerLink({ to, label, name, alignEnd }: { to: string; label: string; name: string; alignEnd?: boolean }) {
+function Pager({ to, name, tag, dir }: { to: string; name: string; tag: string; dir: "prev" | "next" }) {
+  const Arrow = dir === "prev" ? ArrowLeft : ArrowRight;
   return (
     <Link
       to={`/projects/${to}`}
-      className={`rounded-xl border border-line bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-fg/20 ${
-        alignEnd ? "text-right" : "text-left"
-      }`}
+      className={`group rounded-xl border border-line bg-card px-5 py-4 transition-colors hover:bg-card-hover ${dir === "next" ? "text-right" : ""}`}
     >
-      <span className="block font-mono text-[10.5px] uppercase tracking-[0.15em] text-muted">{label}</span>
-      <span className="mt-1 block truncate font-serif text-xl">{name}</span>
+      <span className={`flex items-center gap-1 text-xs text-subtle ${dir === "next" ? "justify-end" : ""}`}>
+        {dir === "prev" && <Arrow className="size-3.5 transition group-hover:-translate-x-0.5" />}
+        {dir === "prev" ? "Previous" : "Next"}
+        {dir === "next" && <Arrow className="size-3.5 transition group-hover:translate-x-0.5" />}
+      </span>
+      <span className="mt-1 block truncate font-serif text-2xl italic text-fg">{name}</span>
+      <span className="block truncate text-xs text-subtle">{tag}</span>
     </Link>
   );
 }

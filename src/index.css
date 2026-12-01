@@ -1,63 +1,95 @@
-@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
+@custom-variant light (&:where(.light, .light *));
+
+/* `muted` stays the secondary TEXT color (season cursor relies on it); `fill` is the subtle surface. */
 :root {
   --bg: #0a0a0a;
-  --fg: #ededed;
-  --muted: #8b8b8b;
-  --line: rgba(255, 255, 255, 0.09);
-  --card: rgba(255, 255, 255, 0.025);
+  --fg: #fafafa;
+  --card: #171717;
+  --card-hover: #1f1f1f;
+  --fill: #262626;
+  --muted: #a1a1a1;
+  --subtle: #737373;
+  --faint: #525252;
+  --line: rgba(255, 255, 255, 0.1);
+  --rail: #333333;
   --chip: #141414;
-  --accent: #5b8def;
+  --band: #171717;
+  --quote-mark: #262626;
+  --accent: #3b82f6;
+  --heat-0: #1f1f23;
+  --heat-1: #1e3a6e;
+  --heat-2: #2b5aa8;
+  --heat-3: #3b7ddb;
+  --heat-4: #60a5fa;
   color-scheme: dark;
 }
 
 :root.light {
   --bg: #ffffff;
-  --fg: #111111;
-  --muted: #6b6b6b;
-  --line: rgba(0, 0, 0, 0.09);
-  --card: rgba(0, 0, 0, 0.018);
-  --chip: #f5f5f4;
-  --accent: #2f6fe0;
+  --fg: #0a0a0a;
+  --card: #ffffff;
+  --card-hover: #f5f5f5;
+  --fill: #f5f5f5;
+  --muted: #737373;
+  --subtle: #737373;
+  --faint: #a3a3a3;
+  --line: #e5e5e5;
+  --rail: #e5e5e5;
+  --chip: #fafafa;
+  --band: #fafafa;
+  --quote-mark: #e5e5e5;
+  --accent: #2563eb;
+  --heat-0: #ececec;
+  --heat-1: #bfdbfe;
+  --heat-2: #60a5fa;
+  --heat-3: #2563eb;
+  --heat-4: #1e40af;
   color-scheme: light;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-fg: var(--fg);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
   --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-fill: var(--fill);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-rail: var(--rail);
   --color-chip: var(--chip);
+  --color-band: var(--band);
+  --color-quote-mark: var(--quote-mark);
   --color-accent: var(--accent);
+  --color-select: #3b82f6;
 
-  --font-sans: "Josefin Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-hand: "Caveat", cursive;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
 }
 
 html {
   background-color: var(--bg);
   scroll-behavior: smooth;
-}
-
-/* Lenis handles smoothing; native smooth scroll would fight it */
-html.lenis {
-  scroll-behavior: auto;
-}
-
-/* hide the page scrollbar; scrolling itself still works */
-html {
   scrollbar-width: none;
 }
 html::-webkit-scrollbar {
   display: none;
 }
+/* Lenis handles smoothing; native smooth scroll would fight it */
+html.lenis {
+  scroll-behavior: auto;
+}
 
 body {
   margin: 0;
+  background-color: var(--bg);
+  color: var(--fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -73,24 +105,84 @@ body {
   border-radius: 6px;
 }
 
+/* tech marquee */
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+  animation-duration: 28s;
+}
+.building-orbit {
+  background: conic-gradient(from 0deg, transparent 0 58%, color-mix(in srgb, var(--accent) 35%, transparent) 75%, var(--accent) 92%, transparent 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  animation: building-spin 2.6s linear infinite;
+}
+@keyframes building-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.building-caret {
+  animation: building-blink 1.05s steps(1, end) infinite;
+}
+@keyframes building-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.building-spark {
+  transform-origin: center;
+  animation: building-twinkle 2.6s ease-in-out infinite;
+}
+@keyframes building-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    scale: 0.6;
+    rotate: 0deg;
+  }
+  50% {
+    opacity: 1;
+    scale: 1;
+    rotate: 90deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .building-orbit,
+  .building-caret,
+  .building-spark {
+    animation: none !important;
+  }
+}
+
+.marquee-mask:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
 .grain-overlay {
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.03;
+  opacity: 0.022;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 160px 160px;
-}
-
-.palette-in {
-  animation: palette-in 160ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-@keyframes palette-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.98);
-  }
 }
 
 /* ───────────── Seasonal cursor ─────────────
@@ -217,6 +309,11 @@ body {
     rotate: -5deg;
     translate: -3px 2px;
   }
+}
+
+/* grain reads stronger on white */
+:root.light .grain-overlay {
+  opacity: 0.012;
 }
 
 /* circular reveal for theme switch (View Transitions API) */

@@ -1,44 +1,45 @@
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
+import { reducedMotion } from "../lib";
 
-const CHARS = "abcdefghijklmnopqrstuvwxyz·+/#";
+const Handle = ({ className }: { className: string }) => (
+  <span className={`absolute size-[5px] border border-select bg-bg ${className}`} aria-hidden="true" />
+);
 
-/** Cycles through roles with a short scramble-in effect. */
-export default function RoleRotator({ roles, interval = 2600 }: { roles: string[]; interval?: number }) {
+/** Active word sits in a Figma-style selection box that springs to fit each new word. */
+export default function RoleRotator({ roles, interval = 2500 }: { roles: string[]; interval?: number }) {
   const [i, setI] = useState(0);
-  const [text, setText] = useState(roles[0]);
 
   useEffect(() => {
+    if (reducedMotion || roles.length < 2) return;
     const id = setInterval(() => setI((n) => (n + 1) % roles.length), interval);
     return () => clearInterval(id);
   }, [roles.length, interval]);
 
-  useEffect(() => {
-    const target = roles[i];
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setText(target);
-      return;
-    }
-    let frame = 0;
-    const total = 14;
-    const id = setInterval(() => {
-      frame++;
-      const revealed = Math.floor((frame / total) * target.length);
-      setText(
-        target
-          .split("")
-          .map((c, k) =>
-            k < revealed || c === " " ? c : CHARS[Math.floor(Math.random() * CHARS.length)],
-          )
-          .join(""),
-      );
-      if (frame >= total) clearInterval(id);
-    }, 32);
-    return () => clearInterval(id);
-  }, [i, roles]);
-
   return (
-    <span className="inline-block min-w-[14ch]" aria-live="polite">
-      {text}
-    </span>
+    <motion.span
+      layout
+      transition={{ type: "spring", stiffness: 320, damping: 30 }}
+      className="relative inline-flex border border-select px-2 align-bottom"
+    >
+      <Handle className="-top-[3px] -left-[3px]" />
+      <Handle className="-top-[3px] -right-[3px]" />
+      <Handle className="-bottom-[3px] -left-[3px]" />
+      <Handle className="-right-[3px] -bottom-[3px]" />
+      <span className="sr-only">{roles.join(", ")}</span>
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={roles[i]}
+          aria-hidden="true"
+          className="block whitespace-nowrap text-fg"
+          initial={{ opacity: 0, y: 10, filter: "blur(6px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          exit={{ opacity: 0, y: -10, filter: "blur(6px)" }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
+        >
+          {roles[i]}
+        </motion.span>
+      </AnimatePresence>
+    </motion.span>
   );
 }
