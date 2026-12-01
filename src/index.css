@@ -137,6 +137,11 @@ body {
 .marquee-mask:hover .marquee-track {
   animation-play-state: paused;
 }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+}
 
 .grain-overlay {
   position: fixed;
