@@ -10,7 +10,7 @@ const DOTS = { green: "bg-green-500", amber: "bg-amber-500", red: "bg-red-500" }
 export default function StatusBadge({ status }: { status: Status }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-[5px] text-xs leading-none font-medium whitespace-nowrap ${TONES[status.tone]}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border px-3 py-[6px] text-[13px] leading-none font-medium whitespace-nowrap ${TONES[status.tone]}`}
     >
       <span className={`size-1.5 rounded-full ${DOTS[status.tone]}`} aria-hidden="true" />
       {status.label}

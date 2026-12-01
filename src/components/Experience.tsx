@@ -34,7 +34,7 @@ function Entry({ item }: { item: Exp }) {
         <span className="shrink-0 text-[13px] text-subtle">{item.period}</span>
       </div>
       <p className="mt-1 text-[13px] text-muted">{item.org}</p>
-      <p className="mt-3 text-sm leading-6 text-muted/80">{item.detail}</p>
+      <p className="mt-3 text-sm leading-6 text-muted">{item.detail}</p>
       <AnimatePresence initial={false}>
         {open && (
           <motion.ul

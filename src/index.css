@@ -17,17 +17,17 @@
   --rail: #333333;
   --chip: #141414;
   --dock: #262626;
-  --dock-ring: #404040;
-  --dock-btn: rgba(64, 64, 64, 0.6);
-  --dock-icon: #a3a3a3;
+  --dock-ring: #525252;
+  --dock-btn: rgba(82, 82, 82, 0.6);
+  --dock-icon: #d4d4d4;
   --band: #171717;
   --quote-mark: #262626;
   --accent: #3b82f6;
   --heat-0: #1a1a1a;
-  --heat-1: #12305e;
-  --heat-2: #1d4ed8;
+  --heat-1: #1e3a8a;
+  --heat-2: #2563eb;
   --heat-3: #3b82f6;
-  --heat-4: #60a5fa;
+  --heat-4: #93c5fd;
   color-scheme: dark;
 }
 

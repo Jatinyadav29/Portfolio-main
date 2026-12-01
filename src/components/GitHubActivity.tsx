@@ -8,8 +8,8 @@ type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
 
 const LEVEL = ["var(--heat-0)", "var(--heat-1)", "var(--heat-2)", "var(--heat-3)", "var(--heat-4)"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const CELL = 11;
-const GAP = 3;
+const CELL = 12;
+const GAP = 2;
 
 export default function GitHubActivity() {
   const [days, setDays] = useState<Day[] | null>(null);
@@ -110,7 +110,7 @@ export default function GitHubActivity() {
         <>
           <div ref={scroller} className="overflow-x-auto pb-2 [scrollbar-width:none]">
             <div className="mx-auto w-max">
-              <div className="relative mb-1.5 h-4 text-[11px] text-subtle" style={{ width: weeks * (CELL + GAP) }}>
+              <div className="relative mt-8 mb-1.5 h-4 text-[11px] text-subtle" style={{ width: weeks * (CELL + GAP) }}>
                 {labels.map((l) => (
                   <span key={`${l.col}-${l.text}`} className="absolute" style={{ left: l.col * (CELL + GAP) }}>
                     {l.text}
@@ -140,7 +140,7 @@ export default function GitHubActivity() {
               </div>
             </div>
           </div>
-          <div className="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-subtle">
+          <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-subtle">
             Less
             {LEVEL.map((c) => (
               <span key={c} className="size-2.5 rounded-full" style={{ background: c }} />

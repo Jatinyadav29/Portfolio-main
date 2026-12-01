@@ -35,7 +35,7 @@ export default function Footer() {
                 />
               </a>
             </div>
-            <p className="text-[13px] leading-6 text-muted/80 md:mb-2">{FOOTER.blurb}</p>
+            <p className="text-[13px] leading-6 text-muted md:mb-2">{FOOTER.blurb}</p>
           </div>
 
           <div className="mt-14 h-px bg-line" />

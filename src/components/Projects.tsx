@@ -82,7 +82,7 @@ function StackIcons({ stack }: { stack: string[] }) {
 /** ↗ to the live site; sits above the card's stretched link. */
 function LiveArrow({ project, className = "" }: { project: Project; className?: string }) {
   const cls = `size-5 shrink-0 transition duration-200 ${className}`;
-  if (!project.live) return <ArrowUpRight className={`${cls} text-faint`} strokeWidth={1.75} aria-hidden="true" />;
+  if (!project.live) return <ArrowUpRight className={`${cls} text-subtle`} strokeWidth={1.75} aria-hidden="true" />;
   return (
     <a
       href={project.live}
@@ -90,7 +90,7 @@ function LiveArrow({ project, className = "" }: { project: Project; className?: 
       rel="noreferrer"
       aria-label={`${project.name} live site`}
       title="Open live site"
-      className="relative z-10 text-subtle hover:text-fg"
+      className="relative z-10 text-muted hover:text-fg"
     >
       <ArrowUpRight className={`${cls} hover:translate-x-0.5 hover:-translate-y-0.5`} strokeWidth={1.75} />
     </a>
@@ -110,7 +110,7 @@ function GridCard({ project }: { project: Project }) {
         <LiveArrow project={project} className="mt-0.5" />
       </div>
       <p className="mt-2 text-xs text-subtle">{project.tag}</p>
-      <p className="mt-4 line-clamp-1 text-sm leading-6 text-muted/80">{project.brief}</p>
+      <p className="mt-4 line-clamp-2 text-sm leading-6 text-muted">{project.brief}</p>
       <div className="mt-5 flex items-center justify-between">
         <StackIcons stack={project.stack} />
         <StatusBadge status={project.status} />
