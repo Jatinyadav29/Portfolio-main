@@ -19,12 +19,14 @@ export const PROFILE = {
 };
 
 /*
- * Placeholder media — swap these for real screenshots / demo clips.
- * Put your files in `public/projects/<slug>/` and use paths like
- * "/projects/nexus/cover.png" or "/projects/nexus/demo.mp4".
+ * Project media lives in `public/<Folder>/`: img1–4.jpg (web-sized from Img1–4.png)
+ * and preview.mp4 (720p from Preview.mov). img1 is the cover, img2–4 the gallery.
  */
-const img = (seed: string, w = 1200, h = 750) => `https://picsum.photos/seed/${seed}/${w}/${h}`;
-const PLACEHOLDER_VIDEO = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
+const media = (folder: string): ProjectMedia => ({
+  cover: `/${folder}/img1.jpg`,
+  video: `/${folder}/preview.mp4`,
+  images: [2, 3, 4].map((i) => `/${folder}/img${i}.jpg`),
+});
 
 export type ProjectMedia = {
   /** single framed image on the home card */
@@ -54,11 +56,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     slug: "nexus",
-    media: {
-      cover: img("nexus"),
-      video: PLACEHOLDER_VIDEO,
-      images: [img("nexus-1"), img("nexus-2"), img("nexus-3")],
-    },
+    media: media("Nexus"),
     name: "Nexus",
     brief: "Booking platform for a real gaming café — I lead the backend.",
     tag: "Full Stack · Backend Lead",
@@ -82,11 +80,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "tradez",
-    media: {
-      cover: img("tradez"),
-      video: PLACEHOLDER_VIDEO,
-      images: [img("tradez-1"), img("tradez-2"), img("tradez-3")],
-    },
+    media: media("Tradez"),
     name: "TradeZ",
     brief: "Trading analytics dashboard for scalpers and prop-firm traders.",
     tag: "Frontend · Dashboard",
@@ -102,32 +96,26 @@ export const PROJECTS: Project[] = [
     repos: [{ label: "Code", href: "https://github.com/Jatinyadav29/TradeZ-frontend" }],
   },
   {
-    slug: "sky-mart",
-    media: {
-      cover: img("sky-mart"),
-      video: PLACEHOLDER_VIDEO,
-      images: [img("sky-mart-1"), img("sky-mart-2"), img("sky-mart-3")],
-    },
-    name: "Sky Mart",
-    brief: "Glassmorphic e-commerce app with filters and a persistent cart.",
-    tag: "Frontend · E-commerce",
+    slug: "foodhub",
+    media: media("FoodHub"),
+    name: "FoodHub",
+    brief: "Food ordering across 8 Indian cities, built on MongoDB aggregations at real data scale.",
+    tag: "Full Stack · Data at scale",
     summary:
-      "Glassmorphic e-commerce app with search, filters, sorting and a persistent cart.",
+      "Food ordering platform across 8 Indian cities, with thousands of seeded restaurants, menus and orders. Built to show off MongoDB aggregation pipelines at real data scale.",
     points: [
-      "Client-side auth and dynamic product catalog.",
-      "LocalStorage-backed cart with smooth scroll interactions.",
+      "MongoDB aggregation pipelines do the heavy lifting: city-wise kitchen counts, cuisine filters and a live \"Heavy Hitters\" leaderboard ranked straight from the orders collection.",
+      "Redis caching (Upstash) on hot read paths like restaurant lists and best-sellers, to cut repeat aggregation runs and database round-trips.",
+      "Large seeded dataset (multi-GB locally, trimmed for Atlas free tier) with 537+ kitchens in Bhopal alone, used to stress-test schema design and indexes.",
+      "Full order flow: pick a kitchen (with a veg-only toggle), one kitchen per bag, then track from placed → cooking → delivered and rate the order.",
+      "Deployed on a zero-cost stack: React frontend on Vercel, Express API on Render, MongoDB Atlas and Upstash Redis.",
     ],
-    stack: ["React", "Tailwind"],
-    live: "https://sky-mart-woad.vercel.app/",
-    repos: [{ label: "Code", href: "https://github.com/Jatinyadav29/Sky-Mart" }],
+    stack: ["React", "Node.js", "Express", "MongoDB", "Redis", "Vercel", "Render"],
+    repos: [],
   },
   {
     slug: "vastra-by-inayat",
-    media: {
-      cover: img("vastra-by-inayat"),
-      video: PLACEHOLDER_VIDEO,
-      images: [img("vastra-by-inayat-1"), img("vastra-by-inayat-2"), img("vastra-by-inayat-3")],
-    },
+    media: media("Vastrabyinayat"),
     name: "Vastra by Inayat",
     brief: "Clothing storefront with code-split routes and typed cart logic.",
     tag: "Frontend · Storefront",
