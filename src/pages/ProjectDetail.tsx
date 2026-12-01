@@ -44,7 +44,7 @@ export default function ProjectDetail() {
               href={project.live}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-1.5 rounded-md bg-fg px-3.5 py-2 text-[13px] font-medium text-bg transition-opacity hover:opacity-90"
+              className="group inline-flex items-center gap-1.5 rounded-full bg-fg px-4 py-2 text-[13px] font-medium text-bg transition-opacity hover:opacity-90"
             >
               Live site
               <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.75} />
@@ -56,7 +56,7 @@ export default function ProjectDetail() {
               href={r.href}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border border-line bg-chip px-3.5 py-2 text-[13px] text-fg/85 transition-colors hover:bg-card-hover hover:text-fg"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-chip px-4 py-2 text-[13px] text-fg/85 transition-colors hover:bg-card-hover hover:text-fg"
             >
               <GitHubIcon size={15} /> {r.label}
             </a>

@@ -1,10 +1,9 @@
-import { Activity, Briefcase, FolderOpen, House, Mail, Moon, Sun, type LucideIcon } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { Activity, Briefcase, FolderOpen, House, Mail, type LucideIcon } from "lucide-react";
+import { motion } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { NAV, type NavId } from "../data";
 import { scrollToId } from "../lib";
-import { useTheme } from "../theme";
 
 const ICONS: Record<NavId, LucideIcon> = {
   top: House,
@@ -83,7 +82,6 @@ function DockItem({ label, active, onClick, children }: { label: string; active?
 }
 
 export default function Dock() {
-  const { theme, toggleTheme } = useTheme();
   const goTo = useGoTo();
   const active = useActiveSection();
   return (
@@ -99,21 +97,6 @@ export default function Dock() {
           </DockItem>
         );
       })}
-      <span className="mx-1 h-6 w-px bg-line" aria-hidden="true" />
-      <DockItem label={theme === "dark" ? "Light mode" : "Dark mode"} onClick={toggleTheme}>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={theme}
-            className="block"
-            initial={{ rotate: -90, opacity: 0 }}
-            animate={{ rotate: 0, opacity: 1 }}
-            exit={{ rotate: 90, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            {theme === "dark" ? <Sun className="size-[18px]" strokeWidth={1.7} /> : <Moon className="size-[18px]" strokeWidth={1.7} />}
-          </motion.span>
-        </AnimatePresence>
-      </DockItem>
     </nav>
   );
 }

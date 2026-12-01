@@ -153,7 +153,7 @@ export const EXPERIENCE: Experience[] = [
   {
     role: "UI/UX Developer Intern",
     org: "Umang Travels",
-    period: "2026 — Present",
+    period: "2025 — 2026",
     detail: "Designing and building the web interface for a travel business.",
     points: [
       "Design page layouts and user flows, then build them as responsive React UI.",
