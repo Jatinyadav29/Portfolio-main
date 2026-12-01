@@ -8,8 +8,8 @@ type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
 
 const LEVEL = ["var(--heat-0)", "var(--heat-1)", "var(--heat-2)", "var(--heat-3)", "var(--heat-4)"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const CELL = 12;
-const GAP = 2;
+const CELL = 11;
+const GAP = 3;
 
 export default function GitHubActivity() {
   const [days, setDays] = useState<Day[] | null>(null);

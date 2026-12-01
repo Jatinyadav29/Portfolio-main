@@ -2,7 +2,7 @@
 
 Personal portfolio built with React, TypeScript and Vite.
 
-> This repository contains a frontend portfolio project scaffolded with Vite and TypeScript. It uses React 19, Tailwind CSS, GSAP for animations, and React Router for client-side routing.
+> This repository contains a frontend portfolio project scaffolded with Vite and TypeScript. It uses React 19, Tailwind CSS v4, motion for animations, and React Router for client-side routing.
 
 
 ## Table of contents
@@ -29,21 +29,22 @@ This is a personal portfolio site intended to showcase projects, skills and cont
 
 ## Tech stack
 
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS (configured via @tailwindcss/vite)
-- GSAP (for animations)
-- React Router
+- React 19 + TypeScript + Vite
+- Tailwind CSS v4 (design tokens in `src/index.css`, dark default + `.light` theme)
+- motion (Framer Motion) for reveals, role rotator and dock
+- Lenis smooth scroll, lucide-react icons, simple-icons brand logos
+- React Router (home + `/projects/:slug` detail pages)
 
 
 ## Features
 
-- Fast development experience with Vite
-- Type-safe code using TypeScript
-- Modern styling with Tailwind CSS
-- Smooth animations using GSAP
-- Client-side routing with React Router
+- Editorial profile layout: banner video, avatar, rotating role, italic serif section headings
+- Tech stack and AI platform marquees
+- Project grid/list with hover-play previews, plus a detail page per project
+- Experience timeline, live GitHub contribution graph, currently learning, quote
+- Floating bottom dock with active section and theme toggle
+- ⌘K command palette and seasonal cursor
+- Respects `prefers-reduced-motion`
 
 
 ## Getting started
@@ -100,11 +101,22 @@ This repository includes a vercel.json file which indicates it can be deployed t
 
 ## Project structure (high level)
 
-- index.html — Vite entry HTML
-- src/ — source files (React + TypeScript)
-- package.json — project metadata & scripts
-- tsconfig.json — TypeScript configuration
-- vite.config.ts — Vite configuration
+- `src/data.ts` — **all content** (profile, projects, experience, nav, quote, footer). Components only read from it.
+- `src/components/TechIcons.tsx` — tech stack + AI platform lists and the name → logo lookup
+- `src/pages/Home.tsx` — section order; `src/pages/ProjectDetail.tsx` — project page
+- `src/components/` — Hero, TechStack, Projects, Experience, GitHubActivity, Learning, QuoteCard, Footer, Dock, CommandPalette, SeasonCursor
+- `src/index.css` — tokens, marquee, grain, cursor styles
+- `public/` — deployed media: `banner.mp4` + `banner.jpg`, `profile.png`, `<Project>/img1–4.jpg` + `preview.mp4`
+- `media-src/` (gitignored) — raw PNG/MOV sources and the uncompressed video originals
+
+### Media pipeline
+
+Videos are H.264, no audio, `+faststart`:
+
+```bash
+ffmpeg -i media-src/originals/banner.mp4 -vf "scale=1600:-2,fps=30" -an -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart public/banner.mp4
+ffmpeg -i media-src/originals/Nexus/preview.mp4 -vf "scale=1280:-2" -an -c:v libx264 -crf 27 -preset slow -pix_fmt yuv420p -movflags +faststart public/Nexus/preview.mp4
+```
 
 
 ## Tips
@@ -120,7 +132,7 @@ Contributions are welcome. Open an issue or submit a pull request.
 
 ## Credits
 
-- Built with Vite, React, TypeScript, Tailwind and GSAP.
+- Built with Vite, React, TypeScript, Tailwind and motion.
 
 
 ## License
