@@ -1,0 +1,161 @@
+import { BadgeCheck, Command, FileText, Mail, Sparkles, Volume2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useOutletContext } from "react-router";
+import { PROFILE, gmailCompose } from "../data";
+import type { LayoutCtx } from "../RootLayout";
+import { GitHubIcon, LinkedInIcon } from "./icons";
+import Reveal from "./Reveal";
+import RoleRotator from "./RoleRotator";
+
+const roundBtn =
+  "grid size-9 place-items-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-fg/25 hover:text-fg";
+
+function speakName() {
+  try {
+    const u = new SpeechSynthesisUtterance(PROFILE.name);
+    u.lang = "en-IN";
+    window.speechSynthesis.speak(u);
+  } catch {
+    /* speech unavailable */
+  }
+}
+
+/** Hand-drawn curved arrow for the "Hire me" note. */
+function ScribbleArrow({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 80 70" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d="M8 4 C 4 26, 22 52, 72 62" />
+      <path d="M2 14 L 8 4 L 15 12" />
+    </svg>
+  );
+}
+
+export default function Hero() {
+  const { openPalette } = useOutletContext<LayoutCtx>();
+  const [bannerOk, setBannerOk] = useState(true);
+  const [photoOk, setPhotoOk] = useState(true);
+  const video = useRef<HTMLVideoElement>(null);
+
+  // Some browsers ignore autoplay when React sets `muted` only as a property.
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    v.muted = true;
+    v.play().catch(() => {});
+  }, []);
+
+  const socials = [
+    { label: "GitHub", href: PROFILE.github, icon: <GitHubIcon size={24} /> },
+    { label: "LinkedIn", href: PROFILE.linkedin, icon: <LinkedInIcon size={24} /> },
+    { label: "Email", href: gmailCompose(PROFILE.email), icon: <Mail className="size-6" strokeWidth={1.6} /> },
+    { label: "Resume", href: PROFILE.resume, icon: <FileText className="size-6" strokeWidth={1.6} />, download: "Jatin-Yadav-Resume.pdf" },
+  ];
+
+  return (
+    <section aria-label="Profile">
+      {/* banner */}
+      <div className="relative mt-16 h-[180px] overflow-hidden rounded-2xl bg-linear-to-br from-fg/10 via-fg/5 to-fg/10 md:mt-10 md:h-80">
+        <img src="/banner.jpg" alt="" className="absolute inset-0 size-full object-cover" aria-hidden="true" />
+        {bannerOk && (
+          <video
+            ref={video}
+            src="/banner.mp4"
+            poster="/banner.jpg"
+            className="absolute inset-0 size-full object-cover"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            onError={() => setBannerOk(false)}
+          />
+        )}
+      </div>
+
+      {/* avatar row */}
+      <div className="relative flex flex-wrap items-end justify-between gap-x-3 gap-y-3">
+        <div className="relative flex items-end gap-3">
+          <div className="relative -mt-12 ml-4 md:-mt-20 md:ml-10">
+            <div className="grid size-24 place-items-center overflow-hidden rounded-full bg-fill ring-4 ring-bg md:size-[140px]">
+              {photoOk ? (
+                <img src="/profile.png" alt={PROFILE.name} className="size-full object-cover" onError={() => setPhotoOk(false)} />
+              ) : (
+                <span className="font-serif text-4xl italic text-muted md:text-6xl">{PROFILE.initials}</span>
+              )}
+            </div>
+
+            {/* handwritten note, desktop only */}
+            <div className="pointer-events-none absolute -top-2 -left-[150px] hidden select-none lg:block" aria-hidden="true">
+              <span className="block -rotate-[8deg] font-hand text-2xl uppercase tracking-wide text-muted">{PROFILE.note}</span>
+              <ScribbleArrow className="ml-9 h-[60px] w-[70px] text-muted" />
+            </div>
+          </div>
+
+          <div className="mb-1 flex gap-2 md:mb-2">
+            <button type="button" onClick={openPalette} className={roundBtn} aria-label="Open command menu (⌘K)" title="Command menu  ⌘K">
+              <Command className="size-4" strokeWidth={1.75} />
+            </button>
+            <button type="button" onClick={speakName} className={roundBtn} aria-label="Hear how my name is pronounced" title="Pronounce name">
+              <Volume2 className="size-4" strokeWidth={1.75} />
+            </button>
+          </div>
+        </div>
+
+        <span className="mb-1 inline-flex w-fit items-center gap-2 rounded-full border border-line bg-chip px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap text-fg md:mb-2 md:text-sm">
+          <span className="relative flex size-2">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-green-500 opacity-60" />
+            <span className="relative inline-flex size-2 rounded-full bg-green-500" />
+          </span>
+          {PROFILE.availability}
+        </span>
+      </div>
+
+      <Reveal className="mt-4">
+        <h1 className="flex items-center gap-2 font-serif text-3xl italic leading-tight tracking-tight text-fg">
+          {PROFILE.name}
+          <BadgeCheck className="size-5 fill-select text-bg" strokeWidth={2} aria-label="Verified" />
+        </h1>
+
+        <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2 text-lg leading-8 text-subtle md:text-xl">
+          <span>I'm a</span>
+          <RoleRotator roles={PROFILE.rotatingRoles} />
+          <span className="whitespace-nowrap">
+            &amp; <span className="ml-1 font-semibold text-fg">{PROFILE.staticRole}</span>
+          </span>
+        </p>
+
+        <p className="mt-2 text-[15px] text-fg/90 md:text-base">{PROFILE.tagline}</p>
+
+        <ul className="mt-4 flex items-center gap-4">
+          {socials.map(({ label, href, icon, download }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                download={download}
+                aria-label={label}
+                title={label}
+                className="block text-fg/75 transition-colors duration-200 hover:text-fg"
+              >
+                {icon}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-4 inline-flex items-center gap-3">
+          <span className="grid size-11 place-items-center rounded-full bg-fg text-bg">
+            <Sparkles className="size-5" strokeWidth={1.75} aria-hidden="true" />
+          </span>
+          <span className="flex flex-col leading-tight">
+            <span className="text-[11px] text-subtle">{PROFILE.building.label}</span>
+            <span className="text-sm font-medium text-fg">{PROFILE.building.title}</span>
+            <span className="text-xs text-subtle">{PROFILE.building.detail}</span>
+          </span>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
