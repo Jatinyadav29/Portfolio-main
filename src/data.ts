@@ -1,4 +1,4 @@
-import resumePdf from "./imports/Jatin_yadav_-_Full_Stack_Web_Developer.pdf?url";
+import resumePdf from "./imports/Jatin_Yadav_Full_Stack_Developer_Resume.pdf?url";
 
 export const PROFILE = {
   name: "Jatin Yadav",
